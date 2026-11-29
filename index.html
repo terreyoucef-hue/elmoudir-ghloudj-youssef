@@ -1658,7 +1658,7 @@ function renderSettings(name){
   }
   if(name==='ai'){
     $('set-ai').innerHTML='<div class="field"><label>مفتاح Gemini API</label><input type="password" id="ai_key" value="'+esc(DB.settings.aiKey||'')+'" placeholder="AIza… أو AQ.…"></div>'+
-     '<p style="color:var(--ink2);margin-bottom:12px">يُحفظ المفتاح على هذا الجهاز فقط. النماذج المستعملة بالترتيب مع انتقال تلقائي عند غياب نموذج: gemini-3.8-flash ← gemini-3.6-flash ← gemini-3.5-flash-lite.</p>'+
+     '<p style="color:var(--ink2);margin-bottom:12px">يُحفظ المفتاح على هذا الجهاز فقط، ويُرسل في ترويسة آمنة (x-goog-api-key) دون أن يظهر في أي رابط، ولا يُضمَّن أبداً في النسخ الاحتياطية المصدَّرة. النماذج المستعملة بالترتيب مع انتقال تلقائي عند الخطأ أو انتهاء مهلة 30 ثانية: gemini-3.8-flash ← gemini-3.5-flash-lite.</p>'+
      '<div class="okmsg" id="aiTestOk"></div><div class="err" id="aiTestErr"></div>'+
      '<div class="modal-foot"><button class="btn" onclick="saveAIKey()">💾 حفظ المفتاح</button><button class="btn gold" onclick="testAI()">🔌 اختبار الاتصال</button><button class="btn ghost" onclick="switchView(\'ai\')">فتح المساعد الذكي</button></div>';
   }
@@ -1738,9 +1738,10 @@ function delSignRole(r){if(DB.accounts.some(a=>a.signRole===r)){toast('لا يم
 /* ---------- backup ---------- */
 function exportBackup(){
   const storage={};Object.values(K).forEach(k=>{if(k===K.session)return;const v=localStorage.getItem(k);if(v)storage[k]=JSON.parse(v);});
+  if(storage[K.settings])delete storage[K.settings].aiKey;
   const data={app:'برنامج المدير ElMoudir — غلوج يوسف',format:'school-manager-backup',version:1,createdAt:new Date().toISOString(),storage};
   downloadFile('نسخة_احتياطية_برنامج_المدير_'+todayISO()+'.json',JSON.stringify(data,null,1),'application/json');
-  logActivity('تصدير نسخة احتياطية');toast('تم تصدير النسخة الاحتياطية');
+  logActivity('تصدير نسخة احتياطية');toast('تم تصدير النسخة الاحتياطية — النسخة لا تحتوي المفتاح');
 }
 function importBackup(input){
   const f=input.files[0];if(!f)return;const r=new FileReader();
@@ -1748,6 +1749,7 @@ function importBackup(input){
     if(data.format!=='school-manager-backup'||!data.storage)throw new Error('bad');
     confirmBox('استعادة النسخة الاحتياطية ستحل محل كل البيانات الحالية على هذا الجهاز. متابعة؟',()=>{
       confirmBox('تأكيد أخير: لا يمكن التراجع بعد الاستعادة. هل أنت متأكد؟',()=>{
+        if(data.storage[K.settings])data.storage[K.settings].aiKey=(DB.settings&&DB.settings.aiKey)||'';
         Object.entries(data.storage).forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));
         localStorage.removeItem(K.session);toast('تمت الاستعادة — إعادة التحميل');setTimeout(()=>location.reload(),700);
       });});
@@ -1757,27 +1759,54 @@ function importBackup(input){
 function resetAll(){confirmBox('تصفير كل البيانات: سيتم حذف التلاميذ والأساتذة والغيابات وكل السجلات والحسابات من هذا الجهاز نهائيًا.',()=>{confirmBox('تأكيد أخير للتصفير الكامل؟',()=>{Object.values(K).forEach(k=>localStorage.removeItem(k));location.reload();});});}
 
 /* ================= AI ASSISTANT ================= */
-const AI_MODELS=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite'];
+const AI_MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite'];
+const AI_FALLBACK_STATUSES=[404,429,500,502,503];
+const AI_TIMEOUT_MS=30000;
+async function geminiFetch(url,options,key){
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),AI_TIMEOUT_MS);
+  const opts=Object.assign({},options||{});
+  opts.headers=Object.assign({},(options&&options.headers)||{},{'x-goog-api-key':key});
+  opts.signal=ctrl.signal;
+  try{return await fetch(url,opts);}
+  finally{clearTimeout(timer);}
+}
 async function geminiCall(prompt){
   const key=(DB.settings.aiKey||'').trim();if(!key)throw new Error('لا مفتاح');
   let lastErr=null;
   for(const model of AI_MODELS){
-    try{const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.6,maxOutputTokens:1500}})});
-      if(res.status===404){lastErr=new Error('404');continue;}
-      const data=await res.json();
-      if(!res.ok)throw new Error((data.error&&data.error.message)||('HTTP '+res.status));
+    try{
+      const res=await geminiFetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.6,maxOutputTokens:1500}})},key);
+      if(AI_FALLBACK_STATUSES.includes(res.status)){lastErr=new Error('HTTP '+res.status+' من النموذج '+model);continue;}
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok){
+        if(res.status===401||res.status===403){const e401=new Error('المفتاح مرفوض من Google (HTTP '+res.status+') — تحقق من صلاحية مفتاح Gemini في AI Studio.');e401.noFallback=true;throw e401;}
+        const eApi=new Error((data.error&&data.error.message)||('HTTP '+res.status));eApi.noFallback=true;throw eApi;
+      }
       const txt=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts.map(p=>p.text||'').join('');
       if(txt)return{txt,model};
-      throw new Error('رد فارغ');
-    }catch(e){lastErr=e;if(e.message==='404')continue;throw e;}
+      lastErr=new Error('رد فارغ من النموذج '+model);continue;
+    }catch(e){
+      if(e.noFallback)throw e;
+      lastErr=(e.name==='AbortError')?new Error('انتهت مهلة الاتصال (30 ثانية) مع النموذج '+model):e;
+      continue;
+    }
   }
   throw lastErr||new Error('فشلت كل النماذج');
 }
 function saveAIKey(){DB.settings.aiKey=$('ai_key').value.trim();save(K.settings,DB.settings);toast('حُفظ المفتاح على هذا الجهاز');}
 async function testAI(){
   saveAIKey();const ok=$('aiTestOk'),er=$('aiTestErr');ok.style.display='none';er.style.display='none';
-  try{const r=await geminiCall('أجب بكلمة واحدة: تم');ok.textContent='✅ الاتصال ناجح — النموذج المستجيب: '+r.model;ok.style.display='block';}
-  catch(e){er.textContent='❌ فشل الاتصال: '+e.message+' — تحقق من المفتاح والإنترنت.';er.style.display='block';}
+  const key=(DB.settings.aiKey||'').trim();if(!key){er.textContent='❌ أدخل المفتاح أولًا ثم أعد الاختبار.';er.style.display='block';return;}
+  try{
+    const res=await geminiFetch('https://generativelanguage.googleapis.com/v1beta/models',{method:'GET'},key);
+    if(res.status===401||res.status===403)throw new Error('المفتاح مرفوض من Google (HTTP '+res.status+') — تحقق من صلاحية مفتاح Gemini في AI Studio.');
+    if(res.ok){ok.textContent='✅ الاتصال ناجح — المفتاح صالح وقائمة النماذج متاحة.';ok.style.display='block';return;}
+    throw new Error('HTTP '+res.status);
+  }catch(e){
+    if(e.message&&e.message.indexOf('المفتاح مرفوض')===0){er.textContent='❌ فشل الاتصال: '+e.message;er.style.display='block';return;}
+    try{const r=await geminiCall('أجب بكلمة واحدة: تم');ok.textContent='✅ الاتصال ناجح — النموذج المستجيب: '+r.model;ok.style.display='block';}
+    catch(e2){er.textContent='❌ فشل الاتصال: '+e2.message+' — تحقق من المفتاح والإنترنت.';er.style.display='block';}
+  }
 }
 function schoolContext(){
   const sc=DB.school||{};const c={};DB.absences.students.forEach(a=>c[a.studentId]=(c[a.studentId]||0)+1);
