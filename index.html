@@ -6,6 +6,13 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>برنامج المدير ElMoudir – غلوج يوسف</title>
+<meta name="description" content="برنامج المدير ElMoudir – غلوج يوسف: برنامج إدارة المدرسة الابتدائية — التلاميذ والأساتذة، الغيابات، الاختبارات والنقاط، الوثائق الرسمية والطباعة.">
+<meta property="og:title" content="برنامج المدير ElMoudir – غلوج يوسف">
+<meta property="og:description" content="برنامج المدير ElMoudir – غلوج يوسف: برنامج إدارة المدرسة الابتدائية — التلاميذ والأساتذة، الغيابات، الاختبارات والنقاط، الوثائق الرسمية والطباعة.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_DZ">
+<meta property="og:url" content="https://terreyoucef-hue.github.io/elmoudir-ghloudj-youssef/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "برنامج المدير ElMoudir – غلوج يوسف", "description": "برنامج المدير ElMoudir – غلوج يوسف: برنامج إدارة المدرسة الابتدائية — التلاميذ والأساتذة، الغيابات، الاختبارات والنقاط، الوثائق الرسمية والطباعة.", "inLanguage": "ar", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "الأستاذ غلوج يوسف"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
@@ -16,12 +23,12 @@
 <style>
 :root{
   --bg:#f4f6f3; --surface:#ffffff; --surface2:#f7f9f6; --line:#dde4dc;
-  --ink:#1c2b22; --ink2:#4c5d52; --ink3:#7d8d82;
+  --ink:#1c2b22; --ink2:#4c5d52; --ink3:#5b6d62;
   --brand:#0e6b4a; --brand2:#0a5138; --brandSoft:#e3f1ea;
   --gold:#b8860b; --goldSoft:#faf1da;
   --red:#b3352b; --redSoft:#fbeae8;
   --blue:#1d5fa8; --blueSoft:#e7f0fa;
-  --amber:#9a6a00; --amberSoft:#fdf3d7;
+  --amber:#8a5f00; --amberSoft:#fdf3d7;
   --shadow:0 2px 10px rgba(20,40,30,.07),0 10px 30px rgba(20,40,30,.05);
   --radius:14px;
   --font-head:'Cairo',sans-serif; --font-body:'IBM Plex Sans Arabic','Cairo',sans-serif;
@@ -40,9 +47,9 @@
   --gold:#d9a92e; --goldSoft:#33290f; --red:#e0685e; --redSoft:#3a1d1a; --blue:#6aa9e8; --blueSoft:#16283d;
   --amber:#e0b34c; --amberSoft:#33290f; --shadow:0 2px 10px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.25); color-scheme:dark; }
 :root[data-theme="light"]{ --bg:#f4f6f3; --surface:#ffffff; --surface2:#f7f9f6; --line:#dde4dc;
-  --ink:#1c2b22; --ink2:#4c5d52; --ink3:#7d8d82; --brand:#0e6b4a; --brand2:#0a5138; --brandSoft:#e3f1ea;
+  --ink:#1c2b22; --ink2:#4c5d52; --ink3:#5b6d62; --brand:#0e6b4a; --brand2:#0a5138; --brandSoft:#e3f1ea;
   --gold:#b8860b; --goldSoft:#faf1da; --red:#b3352b; --redSoft:#fbeae8; --blue:#1d5fa8; --blueSoft:#e7f0fa;
-  --amber:#9a6a00; --amberSoft:#fdf3d7; --shadow:0 2px 10px rgba(20,40,30,.07),0 10px 30px rgba(20,40,30,.05); color-scheme:light; }
+  --amber:#8a5f00; --amberSoft:#fdf3d7; --shadow:0 2px 10px rgba(20,40,30,.07),0 10px 30px rgba(20,40,30,.05); color-scheme:light; }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -59,7 +66,7 @@ a{color:var(--brand)}
 .btn:hover{background:var(--brand2)}
 .btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
 .btn.ghost:hover{border-color:var(--brand);color:var(--brand)}
-.btn.gold{background:var(--gold);color:#fff}
+.btn.gold{background:var(--gold);color:#241a00}
 .btn.red{background:var(--red)}
 .btn.sm{min-height:38px;padding:6px 13px;font-size:13.5px;border-radius:9px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
@@ -237,6 +244,22 @@ tbody tr.clickable{cursor:pointer}
   @page{margin:10mm}
 }
 </style>
+<style>
+/* Group C — انتقالات وعناصر واجهة أصلية (لا تغيّر أي وظيفة) */
+button,.btn,.mini-btn,.icon-btn,.icobtn,.btn-line,.btn-green,.btn-gold,.btn-sm{transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease,filter .18s ease}
+button:hover,.btn:hover{filter:brightness(1.07)}
+.card{transition:transform .18s ease,box-shadow .18s ease;animation:gcFade .45s ease}
+.card:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@keyframes gcFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Group C — تباين الوضع الداكن */
+:root[data-theme="dark"] .btn:not(.ghost){color:#06231b}
+:root[data-theme="dark"] .hero{color:#06231b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#06231b}:root:not([data-theme="light"]) .hero{color:#06231b}}
+</style>
 </head>
 <body>
 
@@ -295,7 +318,7 @@ tbody tr.clickable{cursor:pointer}
         <div class="sch" id="sideSchool">—</div>
       </div>
       <nav class="nav" id="mainNav"></nav>
-      <div class="side-foot">إعداد الأستاذ غلوج يوسف<br>جميع الحقوق محفوظة 2026</div>
+      <div class="side-foot">إعداد الأستاذ غلوج يوسف<br>جميع الحقوق محفوظة 2026<br>من إعداد الأستاذ غلوج يوسف ناظر التعليم الابتدائي مدرسة 08 ماي 45 أولاد رشاش ولاية خنشلة جميع الحقوق محفوظة 2026</div>
     </aside>
     <div class="main">
       <header class="topbar">
@@ -326,7 +349,7 @@ tbody tr.clickable{cursor:pointer}
           <div class="cards" id="dashStats"></div>
           <div class="grid2" style="align-items:start">
             <div class="card">
-              <h3>⚡ وصول سريع</h3>
+              <h3>وصول سريع</h3>
               <div class="quick-grid">
                 <button class="quick" onclick="switchView('students')"><span class="ic">👨‍🎓</span>التلاميذ</button>
                 <button class="quick" onclick="switchView('teachers')"><span class="ic">👩‍🏫</span>الأساتذة</button>
@@ -340,21 +363,21 @@ tbody tr.clickable{cursor:pointer}
             </div>
             <div>
               <div class="card">
-                <h3>🏫 بطاقة المؤسسة <span class="spacer"></span><button class="mini-btn" onclick="switchView('settings');setSettingsTab('school')">تعديل</button></h3>
+                <h3>بطاقة المؤسسة <span class="spacer"></span><button class="mini-btn" onclick="switchView('settings');setSettingsTab('school')">تعديل</button></h3>
                 <div class="kv" id="dashSchoolCard"></div>
               </div>
               <div class="card">
-                <h3>🕐 الجلسة</h3>
+                <h3>الجلسة</h3>
                 <div class="kv" id="dashSession"></div>
               </div>
             </div>
           </div>
           <div class="grid2" style="align-items:start">
-            <div class="card"><h3>📊 التلاميذ حسب المستوى</h3><div class="chart-box"><canvas id="chartLevels"></canvas></div></div>
-            <div class="card"><h3>📋 غيابات آخر 7 أيام</h3><div class="chart-box"><canvas id="chartAbs7"></canvas></div></div>
+            <div class="card"><h3>التلاميذ حسب المستوى</h3><div class="chart-box"><canvas id="chartLevels"></canvas></div></div>
+            <div class="card"><h3>غيابات آخر 7 أيام</h3><div class="chart-box"><canvas id="chartAbs7"></canvas></div></div>
           </div>
           <div class="card">
-            <h3>📌 مهام مستحقة وتنبيهات</h3>
+            <h3>مهام مستحقة وتنبيهات</h3>
             <div id="dashAlerts"></div>
           </div>
         </section>
@@ -362,11 +385,10 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Students ===== -->
         <section class="view" id="view-students">
           <div class="card">
-            <h3>👨‍🎓 قائمة التلاميذ <span class="spacer"></span>
-              <button class="btn sm" onclick="openStudentForm()">➕ إضافة تلميذ</button>
-              <button class="btn sm ghost" onclick="switchView('students-import')">📥 استيراد</button>
-              <button class="btn sm ghost" onclick="exportStudentsExcel()">📤 تصدير Excel</button>
-            </h3>
+            <h3>قائمة التلاميذ <span class="spacer"></span>
+              <button class="btn sm" onclick="openStudentForm()"> إضافة تلميذ</button>
+              <button class="btn sm ghost" onclick="switchView('students-import')"> استيراد</button>
+              <button class="btn sm ghost" onclick="exportStudentsExcel()"> تصدير Excel</button></h3>
             <div class="toolbar">
               <div class="grow field"><label>بحث (الاسم، اللقب، رقم التعريف)</label><input id="stSearch" oninput="renderStudents()"></div>
               <div class="field"><label>المستوى</label><select id="stLevel" onchange="renderStudents()"><option value="">الكل</option></select></div>
@@ -381,7 +403,7 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Students import ===== -->
         <section class="view" id="view-students-import">
           <div class="card">
-            <h3>📥 استيراد التلاميذ</h3>
+            <h3>استيراد التلاميذ</h3>
             <div class="tabs">
               <button class="tab active" data-tab="imp" onclick="impTab(this,'excel')">ملف Excel / CSV</button>
               <button class="tab" data-tab="imp" onclick="impTab(this,'paste')">لصق قائمة</button>
@@ -410,11 +432,10 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Teachers ===== -->
         <section class="view" id="view-teachers">
           <div class="card">
-            <h3>👩‍🏫 قائمة الأساتذة <span class="spacer"></span>
-              <button class="btn sm" onclick="openTeacherForm()">➕ إضافة أستاذ</button>
-              <label class="btn sm ghost" style="margin:0">📥 استيراد Excel<input type="file" id="tchImpFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="importTeachers(this)"></label>
-              <button class="btn sm ghost" onclick="exportTeachersExcel()">📤 تصدير Excel</button>
-            </h3>
+            <h3>قائمة الأساتذة <span class="spacer"></span>
+              <button class="btn sm" onclick="openTeacherForm()"> إضافة أستاذ</button>
+              <label class="btn sm ghost" style="margin:0"> استيراد Excel<input type="file" id="tchImpFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="importTeachers(this)"></label>
+              <button class="btn sm ghost" onclick="exportTeachersExcel()"> تصدير Excel</button></h3>
             <div class="toolbar">
               <div class="grow field"><label>بحث (الاسم، الرقم الوظيفي، المادة)</label><input id="tcSearch" oninput="renderTeachers()"></div>
               <div class="field"><label>الصفة</label><select id="tcStatus" onchange="renderTeachers()"><option value="">الكل</option><option>مرسم</option><option>متربص</option><option>متعاقد</option><option>مستخلف</option></select></div>
@@ -422,7 +443,7 @@ tbody tr.clickable{cursor:pointer}
             <div id="teachersTable"></div>
           </div>
           <div class="card">
-            <h3>🛠️ خدمات الأساتذة الإدارية</h3>
+            <h3>خدمات الأساتذة الإدارية</h3>
             <p style="color:var(--ink2);margin-bottom:12px">تُولّد هذه الخدمات وثائق رسمية جاهزة للمعاينة والطباعة من قسم المطبوعات، وتُحفظ في أرشيف الخدمات.</p>
             <div class="quick-grid" id="teacherServices"></div>
           </div>
@@ -431,7 +452,7 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Staff ===== -->
         <section class="view" id="view-staff">
           <div class="card">
-            <h3>🧑‍💼 موظفو الإدارة <span class="spacer"></span><button class="btn sm" onclick="openStaffForm()">➕ إضافة موظف</button></h3>
+            <h3>موظفو الإدارة <span class="spacer"></span><button class="btn sm" onclick="openStaffForm()"> إضافة موظف</button></h3>
             <div id="staffTable"></div>
           </div>
         </section>
@@ -439,7 +460,7 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Absences ===== -->
         <section class="view" id="view-absences">
           <div class="card">
-            <h3>📋 الغيابات</h3>
+            <h3>الغيابات</h3>
             <div class="tabs">
               <button class="tab active" data-tab="abs" onclick="absTab(this,'students')">غيابات التلاميذ</button>
               <button class="tab" data-tab="abs" onclick="absTab(this,'teachers')">غيابات الأساتذة</button>
@@ -494,7 +515,7 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Prints ===== -->
         <section class="view" id="view-prints">
           <div class="card">
-            <h3>🖨️ المطبوعات والوثائق الرسمية</h3>
+            <h3>المطبوعات والوثائق الرسمية</h3>
             <p style="color:var(--ink2);margin-bottom:14px">اختر الوثيقة، حدّد التلميذ أو الأستاذ المعني، ثم عاينها قبل الطباعة أو حفظها PDF. تحمل كل وثيقة الترويسة الرسمية وخانة التأشير ورمز QR للتحقق.</p>
             <div id="docGroups"></div>
           </div>
@@ -503,10 +524,9 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Pedagogy ===== -->
         <section class="view" id="view-pedagogy">
           <div class="card" id="pedLibraryCard">
-            <h3>📚 المساعد البيداغوجي — المكتبة <span class="spacer"></span>
-              <button class="btn sm" onclick="newPedDoc()">➕ وثيقة جديدة</button>
-              <button class="btn sm ghost" onclick="newPedFolder()">📁 مجلد جديد</button>
-            </h3>
+            <h3>المساعد البيداغوجي — المكتبة <span class="spacer"></span>
+              <button class="btn sm" onclick="newPedDoc()"> وثيقة جديدة</button>
+              <button class="btn sm ghost" onclick="newPedFolder()"> مجلد جديد</button></h3>
             <div class="toolbar">
               <div class="grow field"><label>بحث</label><input id="pedSearch" oninput="renderPedLibrary()"></div>
               <div class="field"><label>المجلد</label><select id="pedFolderFilter" onchange="renderPedLibrary()"><option value="">كل المجلدات</option></select></div>
@@ -515,11 +535,10 @@ tbody tr.clickable{cursor:pointer}
             <div id="pedLibrary"></div>
           </div>
           <div class="card" id="pedEditorCard" style="display:none">
-            <h3>✏️ محرّر الوثيقة <span class="spacer"></span>
-              <button class="btn sm ghost" onclick="closePedEditor()">↩️ عودة للمكتبة</button>
-              <button class="btn sm gold" onclick="printPedDoc()">🖨️ طباعة / PDF</button>
-              <button class="btn sm" onclick="savePedDoc()">💾 حفظ</button>
-            </h3>
+            <h3>محرّر الوثيقة <span class="spacer"></span>
+              <button class="btn sm ghost" onclick="closePedEditor()"> عودة للمكتبة</button>
+              <button class="btn sm gold" onclick="printPedDoc()"> طباعة / PDF</button>
+              <button class="btn sm" onclick="savePedDoc()"> حفظ</button></h3>
             <div class="grid3">
               <div class="field"><label>العنوان *</label><input id="pedTitle"></div>
               <div class="field"><label>المادة *</label><input id="pedSubject"></div>
@@ -550,7 +569,7 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Exams ===== -->
         <section class="view" id="view-exams">
           <div class="card">
-            <h3>📝 الاختبارات والنقاط <span class="spacer"></span><button class="btn sm" onclick="openExamForm()">➕ اختبار جديد</button></h3>
+            <h3>الاختبارات والنقاط <span class="spacer"></span><button class="btn sm" onclick="openExamForm()"> اختبار جديد</button></h3>
             <div id="examsList"></div>
           </div>
           <div class="card" id="examMarksCard" style="display:none">
@@ -568,7 +587,7 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Reports ===== -->
         <section class="view" id="view-reports">
           <div class="card">
-            <h3>📊 مركز التقارير</h3>
+            <h3>مركز التقارير</h3>
             <div class="tabs" id="reportTabs">
               <button class="tab active" data-tab="rep" onclick="repTab(this,'overview')">نظرة عامة</button>
               <button class="tab" data-tab="rep" onclick="repTab(this,'students')">التلاميذ</button>
@@ -593,10 +612,9 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Supervision ===== -->
         <section class="view" id="view-supervision">
           <div class="card">
-            <h3>👁️ جدول التأطير التربوي ومتابعة الأساتذة <span class="spacer"></span>
-              <button class="btn sm" onclick="addSupervisionRow()">➕ صف</button>
-              <button class="btn sm gold" onclick="openDoc('supervision-summary')">🖨️ الحصيلة الإجمالية</button>
-            </h3>
+            <h3>جدول التأطير التربوي ومتابعة الأساتذة <span class="spacer"></span>
+              <button class="btn sm" onclick="addSupervisionRow()"> صف</button>
+              <button class="btn sm gold" onclick="openDoc('supervision-summary')"> الحصيلة الإجمالية</button></h3>
             <p style="color:var(--ink2);margin-bottom:12px">صفوف متابعة قابلة للتعديل تُحفظ تلقائيًا: الزيارات الصفية، المذكرات، الاجتماعات، التكوينات…</p>
             <div id="supervisionTable"></div>
             <div id="supervisionTotals" style="margin-top:12px"></div>
@@ -606,7 +624,7 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Notices (director boards) ===== -->
         <section class="view" id="view-notices">
           <div class="card">
-            <h3>📌 معلّقات المدير</h3>
+            <h3>معلّقات المدير</h3>
             <div class="tabs" id="noticeTabs">
               <button class="tab active" data-tab="ntc" onclick="ntcTab(this,'duty')">جدول الحراسة</button>
               <button class="tab" data-tab="ntc" onclick="ntcTab(this,'census')">تعداد التلاميذ</button>
@@ -633,7 +651,7 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Notebook ===== -->
         <section class="view" id="view-notebook">
           <div class="card">
-            <h3>🗒️ المفكرة الإدارية <span class="spacer"></span><button class="btn sm" onclick="openTaskForm()">➕ مهمة جديدة</button></h3>
+            <h3>المفكرة الإدارية <span class="spacer"></span><button class="btn sm" onclick="openTaskForm()"> مهمة جديدة</button></h3>
             <div id="tasksList"></div>
           </div>
         </section>
@@ -641,7 +659,7 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Services: correspondence registers ===== -->
         <section class="view" id="view-services">
           <div class="card">
-            <h3>🗂️ السجلات والمراسلات</h3>
+            <h3>السجلات والمراسلات</h3>
             <div class="tabs">
               <button class="tab active" data-tab="svc" onclick="svcTab(this,'inout')">الصادر والوارد</button>
               <button class="tab" data-tab="svc" onclick="svcTab(this,'summons')">أرشيف استدعاءات الأولياء</button>
@@ -662,7 +680,7 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== AI assistant ===== -->
         <section class="view" id="view-ai">
           <div class="card">
-            <h3>🤖 المساعد الذكي (Gemini)</h3>
+            <h3>المساعد الذكي (Gemini)</h3>
             <div id="aiNoKey" style="display:none">
               <p style="color:var(--ink2);margin-bottom:12px">لم يُدخل مفتاح API بعد. أدخله من الإعدادات ← تبويب «المساعد الذكي» — يُحفظ على هذا الجهاز فقط ولا يغادره إلا إلى خوادم Google عند الاستعمال.</p>
               <button class="btn" onclick="switchView('settings');setSettingsTab('ai')">الذهاب إلى إعدادات المساعد الذكي</button>
@@ -686,7 +704,7 @@ tbody tr.clickable{cursor:pointer}
         <!-- ===== Settings ===== -->
         <section class="view" id="view-settings">
           <div class="card">
-            <h3>⚙️ الإعدادات</h3>
+            <h3>الإعدادات</h3>
             <div class="tabs" id="settingsTabs">
               <button class="tab active" data-tab="set" data-name="school" onclick="setSettingsTab('school')">بيانات المؤسسة</button>
               <button class="tab" data-tab="set" data-name="map" onclick="setSettingsTab('map')">الخريطة التربوية</button>
@@ -793,7 +811,7 @@ function openModal(html,size){const b=$('modalBox');b.className='modal '+(size||
 function closeModal(id){$(id||'modalBg').classList.remove('open');}
 $('modalBg').addEventListener('click',e=>{if(e.target===$('modalBg'))closeModal();});
 $('docModalBg').addEventListener('click',e=>{if(e.target===$('docModalBg'))closeModal('docModalBg');});
-function confirmBox(msg,onOk){openModal('<h3>⚠️ تأكيد</h3><p style="font-size:15px">'+esc(msg)+'</p><div class="modal-foot"><button class="btn red" id="cfOk">نعم، تأكيد</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>');$('cfOk').onclick=()=>{closeModal();onOk();};}
+function confirmBox(msg,onOk){openModal('<h3>تأكيد</h3><p style="font-size:15px">'+esc(msg)+'</p><div class="modal-foot"><button class="btn red" id="cfOk">نعم، تأكيد</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>');$('cfOk').onclick=()=>{closeModal();onOk();};}
 
 /* ---------- auth ---------- */
 function showAuth(){ $('app').style.display='none'; $('authScreen').style.display='flex';
@@ -901,7 +919,7 @@ function computeNotifs(){
   return out;
 }
 function updateNotifBadge(){const n=computeNotifs().length;const b=$('notifBadge');if(b){b.style.display=n?'flex':'none';b.textContent=n;}}
-function openNotifs(){const items=computeNotifs();openModal('<h3>🔔 إشعاراتي<button class="icon-btn x" onclick="closeModal()">✕</button></h3>'+(items.length?items.map(i=>'<div class="notif-item">'+i.ic+' '+esc(i.txt)+'</div>').join(''):'<div class="empty"><div class="ic">✅</div>لا إشعارات جديدة.</div>'));}
+function openNotifs(){const items=computeNotifs();openModal('<h3>إشعاراتي<button class="icon-btn x" onclick="closeModal()" aria-label="إغلاق">✕</button></h3>'+(items.length?items.map(i=>'<div class="notif-item">'+i.ic+' '+esc(i.txt)+'</div>').join(''):'<div class="empty"><div class="ic">✅</div>لا إشعارات جديدة.</div>'));}
 
 /* ---------- shared helpers ---------- */
 function studentName(s){return s?(s.lastName+' '+s.firstName):'—';}
@@ -976,7 +994,7 @@ function fieldInput(f,val,s){
 function openStudentForm(id){
   const s=id?studentById(id):{gender:'ذكر',level:'الأولى',section:'1',system:'خارجي',regDate:todayISO()};
   if(!s)return;
-  openModal('<h3>'+(id?'✏️ تعديل تلميذ':'➕ إضافة تلميذ')+'<button class="icon-btn x" onclick="closeModal()">✕</button></h3><div class="err" id="sfErr"></div><div class="grid2">'+
+  openModal('<h3>'+(id?' تعديل تلميذ':' إضافة تلميذ')+'<button class="icon-btn x" onclick="closeModal()" aria-label="إغلاق">✕</button></h3><div class="err" id="sfErr"></div><div class="grid2">'+
     ST_FIELDS.map(f=>'<div class="field"><label>'+f[1]+'</label>'+fieldInput(f,s[f[0]],s)+'</div>').join('')+
     '<div class="field"><label>صورة التلميذ (اختياري)</label><input type="file" id="sf_photo" accept="image/*"></div></div>'+
     '<div class="checks">'+[['isSick','مريض'],['isSectorChild','من أبناء القطاع'],['isNeedy','معوز'],['isOrphan','يتيم'],['hasGrant','يستفيد من منحة 5000 دج'],['isRepeater','معيد']].map(([k,l])=>'<label class="check"><input type="checkbox" id="sf_'+k+'" '+(s[k]?'checked':'')+'> '+l+'</label>').join('')+'</div>'+
@@ -1004,7 +1022,7 @@ function openStudentDetail(id){
   const summons=DB.services.summons.filter(x=>x.studentId===id);
   const viols=DB.services.violations.filter(x=>x.studentId===id);
   const flags=[['مريض',s.isSick],['من أبناء القطاع',s.isSectorChild],['معوز',s.isNeedy],['يتيم',s.isOrphan],['منحة 5000 دج',s.hasGrant],['معيد',s.isRepeater]].filter(f=>f[1]).map(f=>'<span class="tag a">'+f[0]+'</span>').join(' ')||'—';
-  openModal('<h3>👨‍🎓 ملف التلميذ<button class="icon-btn x" onclick="closeModal()">✕</button></h3>'+
+  openModal('<h3>ملف التلميذ<button class="icon-btn x" onclick="closeModal()" aria-label="إغلاق">✕</button></h3>'+
    '<div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px">'+(s.photo?'<img src="'+s.photo+'" alt="صورة التلميذ" style="width:84px;height:104px;object-fit:cover;border-radius:10px;border:1.5px solid var(--line)">':'<div style="width:84px;height:104px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:36px">👤</div>')+
    '<div><div style="font-family:var(--font-head);font-weight:900;font-size:21px">'+esc(studentName(s))+'</div><div style="color:var(--ink2)">رقم التعريف: <b>'+esc(s.idNum)+'</b> — '+esc(s.level||'')+' / قسم '+esc(s.section||'')+'</div><div style="margin-top:6px">'+flags+'</div></div></div>'+
    '<div class="tabs"><button class="tab active" onclick="detailTab(this,\'info\')">المعلومات</button><button class="tab" onclick="detailTab(this,\'study\')">الدراسة</button><button class="tab" onclick="detailTab(this,\'abs\')">الغيابات ('+abs.length+')</button><button class="tab" onclick="detailTab(this,\'misc\')">المخالفات والاستدعاءات</button></div>'+
@@ -1110,7 +1128,7 @@ function openTeacherForm(id){
     if(k==='birthDate'||k==='joinDate'||k==='recruitDate')return '<input type="date" id="tf_'+k+'"'+al+' value="'+esc(v)+'">';
     if(k==='children')return '<input type="number" min="0" id="tf_'+k+'"'+al+' value="'+esc(v)+'">';
     return '<input id="tf_'+k+'"'+al+' value="'+esc(v)+'">';};
-  openModal('<h3>'+(id?'✏️ بطاقة الأستاذ الكاملة':'➕ إضافة أستاذ')+'<button class="icon-btn x" onclick="closeModal()">✕</button></h3><div class="err" id="tfErr"></div><div class="grid2">'+
+  openModal('<h3>'+(id?' بطاقة الأستاذ الكاملة':' إضافة أستاذ')+'<button class="icon-btn x" onclick="closeModal()" aria-label="إغلاق">✕</button></h3><div class="err" id="tfErr"></div><div class="grid2">'+
    TC_FIELDS.map(f=>'<div class="field"><label>'+f[1]+'</label>'+inp(f)+'</div>').join('')+'</div>'+
    '<div class="modal-foot"><button class="btn" onclick="saveTeacher(\''+(id||'')+'\')">💾 حفظ</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>','lg');
 }
@@ -1154,7 +1172,7 @@ function renderStaff(){
 }
 function openStaffForm(id){
   const m=id?DB.staff.find(x=>x.id===id):{job:'عون إدارة'};
-  openModal('<h3>'+(id?'✏️ تعديل موظف':'➕ إضافة موظف')+'<button class="icon-btn x" onclick="closeModal()">✕</button></h3><div class="grid2">'+
+  openModal('<h3>'+(id?' تعديل موظف':' إضافة موظف')+'<button class="icon-btn x" onclick="closeModal()" aria-label="إغلاق">✕</button></h3><div class="grid2">'+
    '<div class="field"><label>اللقب *</label><input id="mf_last" value="'+esc(m.lastName||'')+'"></div>'+
    '<div class="field"><label>الاسم *</label><input id="mf_first" value="'+esc(m.firstName||'')+'"></div>'+
    '<div class="field"><label>الوظيفة</label><input id="mf_job" value="'+esc(m.job||'')+'"></div>'+
@@ -1232,7 +1250,7 @@ function examStats(e){const vals=Object.values(e.marks||{}).filter(m=>m!==''&&m!
   const avg=vals.reduce((a,b)=>a+b,0)/vals.length;const pass=vals.filter(v=>v>=e.scale/2).length;
   return{n:vals.length,avg,rate:pass/vals.length*100,max:Math.max(...vals),min:Math.min(...vals)};}
 function openExamForm(){
-  openModal('<h3>➕ اختبار جديد<button class="icon-btn x" onclick="closeModal()">✕</button></h3><div class="grid2">'+
+  openModal('<h3>اختبار جديد<button class="icon-btn x" onclick="closeModal()" aria-label="إغلاق">✕</button></h3><div class="grid2">'+
    '<div class="field"><label>العنوان *</label><input id="ef_title" placeholder="مثال: اختبار الفصل الأول"></div>'+
    '<div class="field"><label>المادة</label><select id="ef_subject">'+SUBJECTS.map(s=>'<option>'+s+'</option>').join('')+'</select></div>'+
    '<div class="field"><label>المستوى</label><select id="ef_level" onchange="fillSectionSelect($(\'ef_section\'),this.value)">'+LEVELS.map(l=>'<option>'+l+'</option>').join('')+'</select></div>'+
@@ -1310,7 +1328,7 @@ const DOCS=[
 const DOC_TITLES={};DOCS.forEach(gr=>gr.items.forEach(([id,t])=>DOC_TITLES[id]=t));DOC_TITLES['exams']='تقرير الاختبار';
 
 RENDER.prints=function(){
-  $('docGroups').innerHTML=DOCS.map(gr=>'<h3 style="margin:18px 0 10px;font-size:16px">📁 '+esc(gr.g)+'</h3><div class="quick-grid">'+gr.items.map(([id,t])=>'<button class="quick" onclick="openDoc(\''+id+'\')"><span class="ic">📄</span>'+esc(t)+'</button>').join('')+'</div>').join('');
+  $('docGroups').innerHTML=DOCS.map(gr=>'<h3 style="margin:18px 0 10px;font-size:16px">'+esc(gr.g)+'</h3><div class="quick-grid">'+gr.items.map(([id,t])=>'<button class="quick" onclick="openDoc(\''+id+'\')"><span class="ic">📄</span>'+esc(t)+'</button>').join('')+'</div>').join('');
 };
 let currentDoc=null,currentDocPreset=null;
 function openDoc(docId,presetId){
@@ -1350,7 +1368,7 @@ function refreshDocPreview(){
   const html=generateDoc(currentDoc.id);
   const holder=$('docPreview');holder.innerHTML=html;
   const paper=holder.querySelector('.doc-paper');if(paper){paper.style.fontFamily="'"+$('docFont').value+"',sans-serif";paper.style.fontSize=$('docFontSize').value+'px';}
-  holder.querySelectorAll('.qr-slot').forEach(el=>{try{new QRCode(el,{text:el.dataset.qr||'ElMoudir',width:74,height:74});const cv=el.querySelector('canvas');if(cv){const img=document.createElement('img');img.src=cv.toDataURL();img.width=74;img.height=74;el.innerHTML='';el.appendChild(img);}}catch(e){el.textContent='▦';}});
+  holder.querySelectorAll('.qr-slot').forEach(el=>{try{new QRCode(el,{text:el.dataset.qr||'ElMoudir',width:74,height:74});const cv=el.querySelector('canvas');if(cv){const img=document.createElement('img');img.src=cv.toDataURL();img.alt='رمز QR';img.width=74;img.height=74;el.innerHTML='';el.appendChild(img);}}catch(e){el.textContent='▦';}});
   holder.querySelectorAll('svg.barcode').forEach(el=>{try{JsBarcode(el,el.dataset.code||'0',{format:'CODE128',height:38,displayValue:true,fontSize:11});}catch(e){}});
 }
 function showPrintPaper(html,title){
@@ -1358,7 +1376,7 @@ function showPrintPaper(html,title){
   $('docForm').innerHTML='';currentDoc={id:'__custom',title:title||'',needs:'none',html};
   $('docModalBg').classList.add('open');
   $('docPreview').innerHTML=html;
-  $('docPreview').querySelectorAll('.qr-slot').forEach(el=>{try{new QRCode(el,{text:el.dataset.qr||'ElMoudir',width:74,height:74});const cv=el.querySelector('canvas');if(cv){const img=document.createElement('img');img.src=cv.toDataURL();img.width=74;img.height=74;el.innerHTML='';el.appendChild(img);}}catch(e){}});
+  $('docPreview').querySelectorAll('.qr-slot').forEach(el=>{try{new QRCode(el,{text:el.dataset.qr||'ElMoudir',width:74,height:74});const cv=el.querySelector('canvas');if(cv){const img=document.createElement('img');img.src=cv.toDataURL();img.alt='رمز QR';img.width=74;img.height=74;el.innerHTML='';el.appendChild(img);}}catch(e){}});
 }
 function printCurrentDoc(){
   $('printArea').innerHTML=$('docPreview').innerHTML;
@@ -1419,7 +1437,7 @@ function renderPedLibrary(){
   $('pedLibrary').innerHTML=docs.length?'<div class="tbl-wrap"><table><thead><tr><th>العنوان</th><th>النوع</th><th>المادة</th><th>المستوى</th><th>المجلد</th><th>آخر تعديل</th><th>إجراءات</th></tr></thead><tbody>'+
    docs.map(d=>'<tr><td><b>'+esc(d.title)+'</b></td><td><span class="tag b">'+esc(d.type)+'</span></td><td>'+esc(d.subject)+'</td><td>'+esc(d.level)+'</td><td>'+esc(d.folder)+'</td><td>'+esc(d.updated||'')+'</td><td><div class="row-actions"><button class="mini-btn" onclick="editPedDoc(\''+d.id+'\')">فتح في المحرّر</button><button class="mini-btn danger" onclick="deletePedDoc(\''+d.id+'\')">حذف</button></div></td></tr>').join('')+'</tbody></table></div>':'<div class="empty"><div class="ic">📚</div>المكتبة فارغة — أنشئ أول مذكرة أو اختبار أو ورقة عمل.</div>';
 }
-function newPedFolder(){openModal('<h3>📁 مجلد جديد<button class="icon-btn x" onclick="closeModal()">✕</button></h3><div class="field"><label>اسم المجلد</label><input id="nf_name"></div><div class="modal-foot"><button class="btn" onclick="savePedFolder()">حفظ</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>');}
+function newPedFolder(){openModal('<h3>مجلد جديد<button class="icon-btn x" onclick="closeModal()" aria-label="إغلاق">✕</button></h3><div class="field"><label>اسم المجلد</label><input id="nf_name"></div><div class="modal-foot"><button class="btn" onclick="savePedFolder()">حفظ</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>');}
 function savePedFolder(){const n=$('nf_name').value.trim();if(!n)return;if(!DB.library.folders.includes(n))DB.library.folders.push(n);save(K.library,DB.library);closeModal();renderPedLibrary();}
 function fillPedFolders(){$('pedFolder').innerHTML=DB.library.folders.map(f=>'<option>'+esc(f)+'</option>').join('');}
 function newPedDoc(){currentPedDoc=null;$('pedLibraryCard').style.display='none';$('pedEditorCard').style.display='block';fillPedFolders();
@@ -1448,7 +1466,7 @@ function edInsert(kind){
   if(kind==='hr')html='<hr><p></p>';
   document.execCommand('insertHTML',false,html);$('pedEditor').focus();
 }
-function edImage(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');const sc=Math.min(1,700/img.width);cv.width=img.width*sc;cv.height=img.height*sc;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);document.execCommand('insertHTML',false,'<img src="'+cv.toDataURL('image/jpeg',.82)+'" style="max-width:100%">');};img.src=e.target.result;};r.readAsDataURL(f);input.value='';}
+function edImage(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');const sc=Math.min(1,700/img.width);cv.width=img.width*sc;cv.height=img.height*sc;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);document.execCommand('insertHTML',false,'<img src="'+cv.toDataURL('image/jpeg',.82)+'" alt="صورة مرفقة" style="max-width:100%">');};img.src=e.target.result;};r.readAsDataURL(f);input.value='';}
 
 /* ================= REPORTS CENTER ================= */
 function repTab(btn,name){genericTabs('rep',btn,'rep');document.querySelectorAll('#view-reports .tabpane').forEach(p=>p.classList.remove('active'));$('rep-'+name).classList.add('active');renderReport(name);}
@@ -1566,7 +1584,7 @@ function renderTasks(){
   const sorted=[...DB.tasks].sort((a,b)=>(b.pinned-a.pinned)||((a.date||'9999').localeCompare(b.date||'9999')));
   $('tasksList').innerHTML=sorted.length?sorted.map(x=>'<div class="note-item '+(x.pinned?'pinned':'')+' '+(x.done?'done':'')+'"><div style="font-size:22px">'+(x.done?'✅':(x.pinned?'📌':'🗒️'))+'</div><div class="grow"><div style="font-weight:700">'+esc(x.title)+(x.date&&x.date<t&&!x.done?' <span class="tag r">متأخرة</span>':'')+(x.date===t&&!x.done?' <span class="tag a">اليوم</span>':'')+'</div><div style="color:var(--ink2);font-size:13.5px">'+esc(x.notes||'')+'</div><div style="color:var(--ink3);font-size:12.5px">📅 '+fmtDate(x.date)+(x.time?' — 🕐 '+esc(x.time):'')+(x.remind?' — 🔔 تذكير قبل '+esc(x.remind):'')+'</div></div><div class="row-actions"><button class="mini-btn" onclick="toggleTask(\''+x.id+'\')">'+(x.done?'إعادة فتح':'إتمام')+'</button><button class="mini-btn" onclick="pinTask(\''+x.id+'\')">'+(x.pinned?'إلغاء التثبيت':'تثبيت')+'</button><button class="mini-btn danger" onclick="deleteTask(\''+x.id+'\')">حذف</button></div></div>').join(''):'<div class="empty"><div class="ic">🗒️</div>لا مهام — أضف أول مهمة إدارية.</div>';
 }
-function openTaskForm(){openModal('<h3>➕ مهمة جديدة<button class="icon-btn x" onclick="closeModal()">✕</button></h3><div class="field"><label>العنوان *</label><input id="tk_title"></div><div class="field"><label>ملاحظات</label><textarea id="tk_notes" rows="2"></textarea></div><div class="grid3"><div class="field"><label>التاريخ</label><input type="date" id="tk_date" value="'+todayISO()+'"></div><div class="field"><label>الوقت</label><input type="time" id="tk_time"></div><div class="field"><label>التذكير</label><select id="tk_remind"><option value="">بدون</option><option>يوم قبل</option><option>يومين قبل</option><option>أسبوع قبل</option></select></div></div><label class="check"><input type="checkbox" id="tk_pin"> تثبيت في الأعلى</label><div class="modal-foot"><button class="btn" onclick="saveTask()">💾 حفظ</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>');}
+function openTaskForm(){openModal('<h3>مهمة جديدة<button class="icon-btn x" onclick="closeModal()" aria-label="إغلاق">✕</button></h3><div class="field"><label>العنوان *</label><input id="tk_title"></div><div class="field"><label>ملاحظات</label><textarea id="tk_notes" rows="2"></textarea></div><div class="grid3"><div class="field"><label>التاريخ</label><input type="date" id="tk_date" value="'+todayISO()+'"></div><div class="field"><label>الوقت</label><input type="time" id="tk_time"></div><div class="field"><label>التذكير</label><select id="tk_remind"><option value="">بدون</option><option>يوم قبل</option><option>يومين قبل</option><option>أسبوع قبل</option></select></div></div><label class="check"><input type="checkbox" id="tk_pin"> تثبيت في الأعلى</label><div class="modal-foot"><button class="btn" onclick="saveTask()">💾 حفظ</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>');}
 function saveTask(){const title=$('tk_title').value.trim();if(!title){toast('العنوان إلزامي');return;}DB.tasks.push({id:uid(),title,notes:$('tk_notes').value.trim(),date:$('tk_date').value,time:$('tk_time').value,remind:$('tk_remind').value,pinned:$('tk_pin').checked,done:false});save(K.tasks,DB.tasks);closeModal();renderTasks();updateNotifBadge();toast('أُضيفت المهمة');}
 function toggleTask(id){const x=DB.tasks.find(t=>t.id===id);if(x){x.done=!x.done;save(K.tasks,DB.tasks);renderTasks();updateNotifBadge();}}
 function pinTask(id){const x=DB.tasks.find(t=>t.id===id);if(x){x.pinned=!x.pinned;save(K.tasks,DB.tasks);renderTasks();}}
@@ -1644,7 +1662,7 @@ function renderSettings(name){
     $('set-signoffs').innerHTML='<p style="color:var(--ink2);margin-bottom:12px">لكل وثيقة موقِّع واحد فقط. نقل الإسناد إلى حساب آخر يُسجَّل في سجل التدقيق.</p>'+
      '<div class="tbl-wrap"><table><thead><tr><th>الوثيقة</th><th>المسؤول عن التأشير</th></tr></thead><tbody>'+
      docIds.map(d=>'<tr><td>'+esc(DOC_TITLES[d])+'</td><td><select onchange="setSignoff(\''+d+'\',this.value)" style="min-height:40px"><option value="">— غير مسندة —</option>'+DB.accounts.filter(a=>!a.disabled).map(a=>'<option value="'+a.id+'" '+(DB.signoffs.links[d]===a.id?'selected':'')+'>'+esc((a.signRole||a.role)+' — '+a.name)+'</option>').join('')+'</select></td></tr>').join('')+'</tbody></table></div>'+
-     '<h3 style="margin:18px 0 10px;font-size:16px">أدوار التأشير</h3><div class="checks" style="margin-bottom:10px">'+DB.signoffs.roles.map(r=>'<span class="tag b" style="padding:7px 13px">'+esc(r)+' <button class="mini-btn danger" style="min-height:26px;min-width:26px;padding:0 6px" onclick="delSignRole(\''+esc(r)+'\')">✕</button></span>').join('')+'</div>'+
+     '<h3 style="margin:18px 0 10px;font-size:16px">أدوار التأشير</h3><div class="checks" style="margin-bottom:10px">'+DB.signoffs.roles.map(r=>'<span class="tag b" style="padding:7px 13px">'+esc(r)+' <button class="mini-btn danger" style="min-height:26px;min-width:26px;padding:0 6px" aria-label="حذف" onclick="delSignRole(\''+esc(r)+'\')">✕</button></span>').join('')+'</div>'+
      '<div class="toolbar"><div class="grow field"><label>دور جديد</label><input id="sr_new"></div><button class="btn" onclick="addSignRole()">إضافة دور</button></div>'+
      '<h3 style="margin:18px 0 10px;font-size:16px">سجل التدقيق</h3>'+(DB.signoffs.audit.length?DB.signoffs.audit.slice(0,30).map(a=>'<div class="notif-item">🕐 '+esc(new Date(a.t).toLocaleString('ar-DZ'))+' — '+esc(a.txt)+'</div>').join(''):'<div class="empty">لا عمليات مسجلة.</div>');
   }
@@ -1652,7 +1670,7 @@ function renderSettings(name){
     $('set-ui').innerHTML='<div class="grid2"><div class="field"><label>المظهر</label><select id="ui_theme"><option value="">حسب النظام</option><option value="light" '+(DB.settings.theme==='light'?'selected':'')+'>نهاري</option><option value="dark" '+(DB.settings.theme==='dark'?'selected':'')+'>ليلي</option></select></div>'+
      '<div class="field"><label>خط واجهة التطبيق</label><select id="ui_font">'+[['IBM Plex Sans Arabic','IBM Plex Sans Arabic'],['Cairo','Cairo'],['Tajawal','Tajawal'],['Noto Naskh Arabic','Noto Naskh Arabic']].map(([v,l])=>'<option value="'+v+'" '+(DB.settings.font.includes(v)?'selected':'')+'>'+l+'</option>').join('')+(DB.settings.customFonts||[]).map(f=>'<option value="'+esc(f.name)+'" '+(DB.settings.font.includes(f.name)?'selected':'')+'>'+esc(f.name)+' (مستورد)</option>').join('')+'</select></div></div>'+
      '<div class="modal-foot"><button class="btn" onclick="saveUI()">💾 تطبيق</button></div>'+
-     '<h3 style="margin:20px 0 10px;font-size:16px">📥 استيراد خط جديد</h3><p style="color:var(--ink2);margin-bottom:10px">ارفع ملف خط (.ttf / .otf / .woff / .woff2) ليُستعمل في الواجهة ومعاينة الوثائق على هذا الجهاز.</p>'+
+     '<h3 style="margin:20px 0 10px;font-size:16px">استيراد خط جديد</h3><p style="color:var(--ink2);margin-bottom:10px">ارفع ملف خط (.ttf / .otf / .woff / .woff2) ليُستعمل في الواجهة ومعاينة الوثائق على هذا الجهاز.</p>'+
      '<div class="toolbar"><div class="grow field"><label>ملف الخط</label><input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2"></div><button class="btn gold" onclick="importFont()">استيراد الخط</button></div>'+
      ((DB.settings.customFonts||[]).length?'<p>الخطوط المستوردة: '+DB.settings.customFonts.map(f=>'<span class="tag b">'+esc(f.name)+'</span>').join(' ')+'</p>':'');
   }
@@ -1689,7 +1707,7 @@ function importFont(){
 function openAccountForm(id){
   const a=id?DB.accounts.find(x=>x.id===id):{role:'ناظر',perms:PERMS.map(p=>p[0]),signRole:'الناظر'};
   if(!a)return;
-  openModal('<h3>'+(id?'✏️ تعديل حساب':'➕ حساب جديد')+'<button class="icon-btn x" onclick="closeModal()">✕</button></h3><div class="err" id="afErr"></div>'+
+  openModal('<h3>'+(id?' تعديل حساب':' حساب جديد')+'<button class="icon-btn x" onclick="closeModal()" aria-label="إغلاق">✕</button></h3><div class="err" id="afErr"></div>'+
    '<div class="tabs"><button class="tab active" onclick="accTab(this,\'info\')">معلومات المستخدم</button><button class="tab" onclick="accTab(this,\'perms\')">صلاحيات الاستخدام</button><button class="tab" onclick="accTab(this,\'sign\')">صلاحيات التأشير</button></div>'+
    '<div class="atab" id="at-info"><div class="grid2">'+
    '<div class="field"><label>الاسم الكامل *</label><input id="af_name" value="'+esc(a.name||'')+'"></div>'+
